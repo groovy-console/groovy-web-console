@@ -31,7 +31,7 @@ import { EditorView } from '@codemirror/view'
 Cypress.Commands.add('assertCodeEditorValue', (expectedValue) => {
   cy.get('#code .cm-content')
     .should((editor:any) => {
-      const cm = editor[0].cmView.view as EditorView
+      const cm = EditorView.findFromDOM(editor[0])!
       expect(cm.state.doc.toString()).to.eq(expectedValue)
     })
 })
@@ -39,7 +39,7 @@ Cypress.Commands.add('assertCodeEditorValue', (expectedValue) => {
 Cypress.Commands.add('setCodeEditorValue', (newValue) => {
   cy.get('#code .cm-content')
     .then((editor:any) => {
-      const cm = editor[0].cmView.view as EditorView
+      const cm = EditorView.findFromDOM(editor[0])!
       cm.dispatch({
         changes: { from: 0, to: cm.state.doc.length, insert: newValue }
       })
@@ -49,7 +49,7 @@ Cypress.Commands.add('setCodeEditorValue', (newValue) => {
 Cypress.Commands.add('assertOutputEditorValue', (expectedValue) => {
   cy.get('#output .cm-content')
     .should((editor:any) => {
-      const cm = editor[0].cmView.view as EditorView
+      const cm = EditorView.findFromDOM(editor[0])!
       expect(cm.state.doc.toString()).to.eq(expectedValue)
     })
 })
