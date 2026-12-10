@@ -25,7 +25,7 @@ export interface GistResponse {
 export interface StackOverflowQuestion {
   title: string,
   tags: string[],
-  body_markdown: string // eslint-disable-line camelcase
+  body_markdown: string
 }
 
 export interface StackOverflowResponse {
@@ -37,7 +37,6 @@ export type ColorMode = ThemeColor | 'system'
 
 export interface User {
   login: string
-  // eslint-disable-next-line camelcase
   avatar_url: string
 }
 

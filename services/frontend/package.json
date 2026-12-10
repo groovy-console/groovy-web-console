@@ -8,8 +8,8 @@
     "test:ui": "cypress run",
     "serve-remote": "rsbuild dev --env-mode=production",
     "serve-local": "rsbuild dev --env-mode=development",
-    "lint": "eslint src/ts/** cypress/**/*.ts",
-    "lint-fix": "eslint --fix src/ts/** cypress/**/*.ts",
+    "lint": "eslint src/ts cypress",
+    "lint-fix": "eslint --fix src/ts cypress",
     "ci": "start-server-and-test serve-remote http://localhost:9000 test:ui"
   },
   "keywords": [
@@ -44,21 +44,17 @@
     "@rsbuild/core": "^2.0.0",
     "@rsbuild/plugin-sass": "^2.0.0",
     "@types/pako": "^2.0.0",
-    "@typescript-eslint/eslint-plugin": "^8.0.0",
-    "@typescript-eslint/parser": "^8.0.0",
     "autoprefixer": "^10.5.0",
     "cypress": "^16.0.0",
-    "eslint": "^8.26.0",
-    "eslint-config-standard": "^17.0.0",
-    "eslint-plugin-cypress": "^3.0.0",
-    "eslint-plugin-import": "^2.26.0",
-    "eslint-plugin-n": "^16.6.2",
-    "eslint-plugin-promise": "^6.0.1",
+    "eslint": "^10.16.0",
+    "eslint-plugin-cypress": "^7.2.1",
+    "neostandard": "^0.14.2",
     "pako": "^2.0.4",
     "postcss": "^8.5.15",
     "rxjs": "^7.5.7",
     "start-server-and-test": "^3.0.0",
     "tailwindcss": "^3.4.19",
-    "thememirror": "^2.0.1"
+    "thememirror": "^2.0.1",
+    "typescript": "^5.9.3"
   }
 }

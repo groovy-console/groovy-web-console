@@ -20,7 +20,6 @@ const baseUrl = GROOVY_CONSOLE_SERVICE_URL
 
 export class GroovyConsole {
   public getAvailableGroovyVersions (): Observable<GroovyVersion[]> {
-    // eslint-disable-next-line no-undef
     if (LOCAL_DEVELOPMENT) {
       return of([new GroovyVersion('groovy_127.0.0.1')])
     }

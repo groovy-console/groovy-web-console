@@ -283,7 +283,7 @@ describe('groovy webconsole history', () => {
       // Drive storeEditorContent directly so we don't depend on the editor's
       // 3-second debounce. The service is what owns the registration policy.
       cy.window().then((win) => {
-        const editor = (win.document.getElementById('code')!.querySelector('.cm-content') as any)
+        const editor = win.document.getElementById('code')!.querySelector('.cm-content') as any
         const cm = editor.cmView.view
         cm.dispatch({ changes: { from: 0, to: cm.state.doc.length, insert: '   \n\n\t  ' } })
         // Force a blur so the rxjs blur path persists immediately, no debounce.
@@ -309,7 +309,7 @@ describe('groovy webconsole history', () => {
       // must be anchored on the first save, so the second one stays within
       // the window and produces no snapshot.
       const dispatch = (win: Cypress.AUTWindow, value: string) => {
-        const editor = (win.document.getElementById('code')!.querySelector('.cm-content') as any)
+        const editor = win.document.getElementById('code')!.querySelector('.cm-content') as any
         const cm = editor.cmView.view
         cm.contentDOM.focus()
         cm.dispatch({ changes: { from: 0, to: cm.state.doc.length, insert: value } })

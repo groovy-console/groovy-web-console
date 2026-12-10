@@ -255,7 +255,7 @@ function getPreferredColorScheme (): ThemeColor {
 function getEffectiveColorMode (): ThemeColor {
   const savedColorMode = localStorage.getItem('colorMode')
   if (savedColorMode !== null) {
-    const color = (savedColorMode as ColorMode)
+    const color = savedColorMode as ColorMode
     if (color === 'system') {
       return getPreferredColorScheme()
     }
