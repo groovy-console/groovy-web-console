@@ -2,8 +2,9 @@
   "compilerOptions": {
     "esModuleInterop": true,
     "module": "esnext",
-    "moduleResolution": "Node",
+    "moduleResolution": "Bundler",
     "noImplicitAny": true,
+    "strict": false,
     "removeComments": false,
     "sourceMap": true,
     "target": "ES6",
