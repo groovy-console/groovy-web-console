@@ -20,9 +20,8 @@ import './commands'
 
 // Must be declared global to be detected by typescript (allows import/export)
 declare global {
-  // eslint-disable-next-line no-unused-vars
   namespace Cypress {
-    // eslint-disable-next-line no-unused-vars
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     interface Chainable<Subject = any> {
       /**
        * Asserts that the main CodeMirror editor has specific value.
@@ -70,7 +69,7 @@ declare global {
        * Opens the History dropdown and then the History modal.
        */
       openHistoryModal(): void
-      }
+    }
   }
 }
 

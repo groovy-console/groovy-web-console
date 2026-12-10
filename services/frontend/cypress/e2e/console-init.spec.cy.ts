@@ -8,8 +8,8 @@ describe('groovy webconsole', () => {
       method: 'GET',
       url: 'https://europe-west1-gwc-experiment.cloudfunctions.net/list_runtimes'
     },
-    { fixture: 'list_runtimes.json' }
-    , 'list_runtimes')
+    { fixture: 'list_runtimes.json' },
+    'list_runtimes')
 
     cy.visit('/')
 
