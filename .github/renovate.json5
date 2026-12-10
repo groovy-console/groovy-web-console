@@ -6,12 +6,10 @@
   ],
   "packageRules": [
     // Pin Groovy upgrades to the same major version (we keep one entry per major).
-    // versionCompatibility extracts the major as the compatibility marker so Renovate
-    // only proposes updates within the same major, regardless of groupId migration
-    // (org.codehaus.groovy -> org.apache.groovy at 4.x).
     {
-      matchPackageNames: ["org.codehaus.groovy:**", "org.apache.groovy:**"],
-      versionCompatibility: "^(?<compatibility>\\d+)\\.(?<version>.+)$"
+      matchPackageNames: ["/^org.codehaus.groovy:/", "/^org.apache.groovy:/"],
+      matchUpdateTypes: ["major"],
+      enabled: false
     },
     // Automerge non-major updates https://docs.renovatebot.com/key-concepts/automerge/#automerge-non-major-updates
     {
