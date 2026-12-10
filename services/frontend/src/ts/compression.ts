@@ -32,5 +32,5 @@ export async function compressToBase64 (value:string) {
 
 export async function decompressFromBase64 (value:string) {
   const pako = await import(/* webpackChunkName: "pako" */ 'pako')
-  return pako.inflate(str2UInt8Array(decodeUrlSafe(value)), { to: 'string' })
+  return pako.inflate(str2UInt8Array(decodeUrlSafe(value)), { toText: true })
 }
