@@ -1,5 +1,4 @@
 import { defineConfig, rspack } from '@rsbuild/core'
-import { pluginSass } from '@rsbuild/plugin-sass'
 
 export default defineConfig(({ envMode }) => ({
   source: {
@@ -13,9 +12,6 @@ export default defineConfig(({ envMode }) => ({
   output: {
     assetPrefix: './'
   },
-  plugins: [
-    pluginSass()
-  ],
   tools: {
     rspack: {
       plugins: [

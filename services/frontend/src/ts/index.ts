@@ -1,7 +1,7 @@
 import { dom, library } from '@fortawesome/fontawesome-svg-core'
 import { faCopy, faPlay, faSave, faSearch, faShare, faSun, faMoon, faDesktop, faClock, faTrash } from '@fortawesome/free-solid-svg-icons'
 import { initView } from './view'
-import '../resources/css/style.scss'
+import '../resources/css/style.css'
 import { faGithub } from '@fortawesome/free-brands-svg-icons'
 import { enableBulmaSupport } from './bulma-support'
 

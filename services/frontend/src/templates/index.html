@@ -5,7 +5,14 @@
     <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
     <title>Groovy Web Console</title>
     <!-- Fonts and Icons -->
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <style>
+        /*
+          Tailwind v4 emits utilities into native cascade layers, so the unlayered Material Symbols
+          class (font-size: 24px) would override utilities like text-[18px]. Load it into the base layer.
+        */
+        @layer properties, theme, base, components, utilities;
+        @import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap') layer(base);
+    </style>
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Hanken+Grotesk:wght@100..900&family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
 </head>
 <body class="bg-background text-on-surface dark:bg-d-surface dark:text-d-on-surface h-screen w-screen flex flex-col font-body-md overflow-hidden">
@@ -67,7 +74,7 @@
     <main class="flex-1 flex flex-col bg-background dark:bg-d-surface-container-lowest min-w-0">
         <!-- Toolbar -->
         <div class="h-14 bg-surface dark:bg-d-surface-container-lowest border-b border-outline-variant dark:border-d-outline-variant px-2 md:px-6 flex items-center justify-between">
-            <div class="flex items-center gap-2 md:gap-4 overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+            <div class="flex items-center gap-2 md:gap-4 overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] scrollbar-none">
                 <div class="flex flex-col">
                     <span class="font-label-caps text-[10px] text-outline uppercase">Groovy Version</span>
                     <select name="version" id="version" class="bg-transparent border-none text-body-sm font-medium focus:ring-0 cursor-pointer hover:text-primary transition-colors p-0">
@@ -93,7 +100,7 @@
             <div class="flex items-center gap-2 shrink-0">
                 <!-- Gist Toolbar Controls -->
                 <div id="updateGistControl" class="hidden">
-                    <button id="updateGist" class="flex items-center gap-1 md:gap-2 px-3 md:px-4 py-2 border border-transparent bg-[#00a896] text-white hover:opacity-90 transition-all font-label-caps text-label-caps rounded-lg shadow-sm">
+                    <button id="updateGist" class="flex items-center gap-1 md:gap-2 px-3 md:px-4 py-2 border border-transparent bg-[#00a896] text-white hover:opacity-90 transition-all font-label-caps text-label-caps rounded-lg shadow-xs">
                         <i class="fas fa-save text-[18px]"></i>
                         <span class="hidden md:inline">Update gist</span>
                     </button>
@@ -108,7 +115,7 @@
                         <div class="px-4 py-2 flex flex-col gap-2 border-b border-outline-variant dark:border-d-outline-variant">
                             <span class="text-[10px] uppercase font-bold text-outline">Share as Link</span>
                             <div class="flex items-center gap-1">
-                                <input type="text" id="shareAsCodeLink" class="w-full bg-surface-container-high dark:bg-d-surface-container-high border border-outline-variant dark:border-d-outline-variant text-on-surface dark:text-d-on-surface rounded px-2 py-1 text-xs focus:outline-none focus:border-primary dark:focus:border-d-primary" readonly />
+                                <input type="text" id="shareAsCodeLink" class="w-full bg-surface-container-high dark:bg-d-surface-container-high border border-outline-variant dark:border-d-outline-variant text-on-surface dark:text-d-on-surface rounded px-2 py-1 text-xs focus:outline-hidden focus:border-primary dark:focus:border-d-primary" readonly />
                                 <button id="copyShareLinkBtn" class="text-primary dark:text-primary-fixed hover:bg-surface-container-highest dark:hover:bg-d-surface-container-highest rounded p-1 transition-colors flex items-center justify-center cursor-pointer" aria-label="Copy to clipboard">
                                     <span class="material-symbols-outlined text-[16px]">content_copy</span>
                                 </button>
@@ -127,7 +134,7 @@
                         </div>
                     </div>
                 </div>
-                <button id="execute" class="flex items-center gap-1 md:gap-2 px-3 md:px-6 py-2 border border-transparent bg-primary-container text-on-primary-container hover:opacity-90 transition-all font-label-caps text-label-caps rounded-lg shadow-sm">
+                <button id="execute" class="flex items-center gap-1 md:gap-2 px-3 md:px-6 py-2 border border-transparent bg-primary-container text-on-primary-container hover:opacity-90 transition-all font-label-caps text-label-caps rounded-lg shadow-xs">
                     <span class="material-symbols-outlined text-[18px] play-icon" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
                     <svg class="animate-spin h-[18px] w-[18px] text-current hidden spinner-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                         <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
@@ -143,7 +150,7 @@
             <div class="flex-1 bg-surface-container-lowest dark:bg-d-surface-lowest flex overflow-auto code-shadow w-full" id="code"></div>
             
             <!-- Resizer Handle -->
-            <div id="resizer" class="h-2 -my-1 cursor-row-resize z-10 relative flex-shrink-0 flex items-center justify-center hover:bg-primary/10 transition-colors" title="Drag to resize">
+            <div id="resizer" class="h-2 -my-1 cursor-row-resize z-10 relative shrink-0 flex items-center justify-center hover:bg-primary/10 transition-colors" title="Drag to resize">
                 <div class="w-10 h-1 bg-outline-variant dark:bg-d-outline-variant rounded-full opacity-50"></div>
             </div>
 
@@ -266,7 +273,7 @@
             <div class="mb-3">
                 <div class="relative flex items-center">
                     <span class="material-symbols-outlined absolute left-3 text-outline">search</span>
-                    <input class="w-full bg-surface-container-high dark:bg-d-surface-container-high border border-outline-variant dark:border-d-outline-variant text-on-surface dark:text-d-on-surface rounded px-10 py-2 focus:outline-none focus:border-primary dark:focus:border-d-primary" id="historySearch" type="search" placeholder="Search history (matches snapshot and session content)" autocomplete="off">
+                    <input class="w-full bg-surface-container-high dark:bg-d-surface-container-high border border-outline-variant dark:border-d-outline-variant text-on-surface dark:text-d-on-surface rounded px-10 py-2 focus:outline-hidden focus:border-primary dark:focus:border-d-primary" id="historySearch" type="search" placeholder="Search history (matches snapshot and session content)" autocomplete="off">
                 </div>
             </div>
             <div class="history-cols">
@@ -296,7 +303,7 @@
 
 
 <!-- Save Gist Modal -->
-<dialog id="saveGistModal" class="bg-surface dark:bg-d-surface text-on-surface dark:text-d-on-surface rounded-xl shadow-2xl border border-outline-variant dark:border-d-outline-variant max-w-sm w-full backdrop:bg-black/50 backdrop:backdrop-blur-sm m-auto relative overflow-hidden p-0">
+<dialog id="saveGistModal" class="bg-surface dark:bg-d-surface text-on-surface dark:text-d-on-surface rounded-xl shadow-2xl border border-outline-variant dark:border-d-outline-variant max-w-sm w-full backdrop:bg-black/50 backdrop:backdrop-blur-xs m-auto relative overflow-hidden p-0">
     <div class="flex justify-between items-center px-6 py-4 border-b border-outline-variant dark:border-d-outline-variant">
         <h2 id="saveGistModalTitle" class="text-xl font-headline-md text-on-surface dark:text-d-on-surface">Save as gist</h2>
         <button id="saveGistModalClose" class="material-symbols-outlined text-outline dark:text-d-outline hover:text-on-surface dark:hover:text-d-on-surface bg-transparent border-none cursor-pointer">close</button>
@@ -304,7 +311,7 @@
     <div class="p-6 flex flex-col gap-4">
         <div class="flex flex-col gap-2">
             <label for="saveGistName" class="font-label-md">Name</label>
-            <input type="text" id="saveGistName" placeholder="My script" class="w-full bg-surface-container-high dark:bg-d-surface-container-high border border-outline-variant dark:border-d-outline-variant text-on-surface dark:text-d-on-surface rounded-lg px-3 py-2 focus:outline-none focus:border-primary dark:focus:border-d-primary text-sm" />
+            <input type="text" id="saveGistName" placeholder="My script" class="w-full bg-surface-container-high dark:bg-d-surface-container-high border border-outline-variant dark:border-d-outline-variant text-on-surface dark:text-d-on-surface rounded-lg px-3 py-2 focus:outline-hidden focus:border-primary dark:focus:border-d-primary text-sm" />
             <p id="saveGistNameError" class="text-error text-sm hidden">Name is required</p>
         </div>
         <div id="saveGistIncludeOutputField" class="hidden flex items-center gap-2">
