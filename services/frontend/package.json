@@ -53,6 +53,6 @@
     "start-server-and-test": "^3.0.0",
     "tailwindcss": "^4.3.5",
     "thememirror": "^2.0.1",
-    "typescript": "^5.9.3"
+    "typescript": "~6.0.3"
   }
 }
